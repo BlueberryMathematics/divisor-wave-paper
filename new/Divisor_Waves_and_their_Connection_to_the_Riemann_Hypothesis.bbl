@@ -83,6 +83,7 @@
       \field{howpublished}{Clay Mathematics Institute}
       \field{title}{Problems of the Millennium: The {R}iemann Hypothesis}
       \field{year}{2000}
+      \true{nocite}
       \verb{urlraw}
       \verb https://www.claymath.org/wp-content/uploads/2022/05/riemann.pdf
       \endverb
@@ -202,6 +203,7 @@
       \field{journaltitle}{Gesammelte mathematische Werke und wissenschaftlicher Nachla{ß}}
       \field{title}{Üeber die {A}nzahl der {P}rimzahlen unter einer gegebenen {G}rösse}
       \field{year}{1990}
+      \true{nocite}
       \field{pages}{177\bibrangedash 185}
       \range{pages}{9}
       \verb{urlraw}
@@ -301,6 +303,7 @@
       \field{howpublished}{University of North Carolina at Greensboro}
       \field{title}{Convergence of {D}irichlet Series and {E}uler Products}
       \field{year}{2015}
+      \true{nocite}
       \field{pages}{8\bibrangedash 9}
       \range{pages}{2}
       \verb{urlraw}

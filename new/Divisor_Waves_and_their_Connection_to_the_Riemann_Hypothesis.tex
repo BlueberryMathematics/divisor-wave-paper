@@ -79,7 +79,7 @@
 \newpage
 
 \begin{abstract}
-We present a unifying sum-product duality underlying classical analysis, connecting the Riemann integral, the product integral, and the logarithm identity $\ln(\prod f) = \sum \ln(f)$, and demonstrate that this framework applied systematically to divisor waves built from the Weierstrass product for sine naturally encodes the structure of prime numbers through zeros, reproduces Viète's formula for $\pi$, and recovers the Euler product for the Dirichlet eta function $\eta(s)$ term-for-term. The four identities of this framework, which we call the First Fundamental Theorem of Analysis, underpin the entirety of the constructions in this paper yet are rarely presented together even in advanced mathematical texts. Applying the framework to infinite products of divisor waves $|\sin(\pi z/k)|$ yields $a(z)$, a function encoding all integer divisors through its zero set, and its Weierstrass-factored counterpart $b(z)$, which vanishes precisely at composite integers and is nonzero at primes. Factorial normalization produces the binary prime indicator $B(z)$. Combining these with Riesz products, Viète-type products, and nested-root identities, all unified under the sum-product duality, produces a hierarchy of prime-sieving functions culminating in $S_1(z)$, a holomorphic divisor wave product satisfying $S_1(s) = \eta(s)$ term-for-term over the primes. The connection to the Riemann Hypothesis is discussed through the critical strip structure of $\eta(s)$.
+We present a unifying sum-product duality underlying classical analysis, connecting the Riemann integral, the product integral, and the logarithm identity $\ln(\prod f) = \sum \ln(f)$, and demonstrate that this framework applied systematically to divisor waves built from the Weierstrass product for sine naturally encodes the structure of prime numbers through zeros, reproduces Viète's formula for $\pi$, and recovers the Euler product of the Dirichlet eta function $\eta(s) = (1 - 2^{1-s})\zeta(s)$ from a prime indicator. The four identities of this framework, which we call the First Fundamental Theorem of Analysis, underpin the entirety of the constructions in this paper yet are rarely presented together even in advanced mathematical texts. Applying the framework to infinite products of divisor waves $|\sin(\pi z/k)|$ yields $a(z)$, a function encoding all integer divisors through its zero set, and its Weierstrass-factored counterpart $b(z)$, which vanishes precisely at composite integers and is nonzero at primes. Factorial normalization produces the binary prime indicator $B(z)$. Combining these with Riesz products, Viète-type products, and nested-root identities, all unified under the sum-product duality, produces a hierarchy of prime-sieving functions culminating in $S_1(s)$, a divisor wave product that converges to $\eta(s)$ for $\operatorname{Re} s > 1$. The connection to the Riemann Hypothesis is discussed through the critical strip structure of $\eta(s)$.
 \end{abstract}
 
 \medskip
@@ -99,7 +99,7 @@ The genesis of this work was a simple question: since sine waves have infinitely
 
 During the development of Section~IV, the independent work of Preemen \cite{preemen2020wave} was discovered, in which divisor waves are expressed as an infinite summation of cosine waves rather than a product. The existence of this parallel formulation, arrived at entirely independently and from the opposite direction, confirms that the divisor wave construction reflects genuine mathematical structure rather than an arbitrary choice of representation. Preemen concluded that his background was too limited to take the construction further; the product formulation developed here is what enables the Weierstrass substitution, the prime indicator, and ultimately the connection to $\eta(s)$.
 
-The paper develops this program through fourteen sections. Section~I establishes the foundational sum-product duality framework. Sections~II--III introduce the divisor waves $a_k(x)$, their product $a(z)$, and its normalized form $A(z)$. Section~IV derives $b(z)$ from the Weierstrass product, and Section~V introduces both $b(z)$ and its normalized prime indicator $B(z)$. Section~VI introduces the Riesz products $C(z)$, $D(z)$, and $E(z)$ in a unified section, and Section~VII combines them with $B(z)$ to form $T(z)$. Sections~VIII--X develop nested-root identities, Viète-type products, and gamma--sine identities. Sections~XI--XII construct $H(z)$ and $J(z)$, which output prime membership in binary and base-10 respectively. Sections~XIII--XIV connect the alternating-sign combinatorics of $L(z)$--$Q(z)$ to the Euler product for $\eta(s)$, culminating in $S_1(z) = \eta(s)$ and the attendant discussion of the Riemann Hypothesis.
+The paper develops this program through fourteen sections. Section~I establishes the foundational sum-product duality framework. Sections~II--III introduce the divisor waves $a_k(x)$, their product $a(z)$, and its normalized form $A(z)$. Section~IV derives $b(z)$ from the Weierstrass product, and Section~V introduces both $b(z)$ and its normalized prime indicator $B(z)$. Section~VI introduces the Riesz products $C(z)$, $D(z)$, and $E(z)$ in a unified section, and Section~VII combines them with $B(z)$ to form $T(z)$. Sections~VIII--X develop nested-root identities, Viète-type products, and gamma--sine identities. Sections~XI--XII construct $H(z)$ and $J(z)$, which output prime membership in binary and base-10 respectively. Section~XIII develops the alternating-sign combinatorics of $L(z)$--$Q(z)$, and Section~XIV uses the prime indicator $H(z)$ to build the Euler product of $\eta(s)$, $S_1(s) \to \eta(s)$ for $\operatorname{Re} s > 1$, with a discussion of what this does and does not say about the Riemann Hypothesis.
 
 \subsection{Notation and Function Summary}
 
@@ -129,9 +129,8 @@ $j(z),\, k(z)$ & VIII & Nested-root additive / multiplicative pair \\
 $H(z)$ & XI & Binary Output Prime Indicator: $H(n) = 0$ (prime), $1$ (composite) \\
 $J_1(z)$ & XII & Base-10 prime output: $J_1(n) = n$ (prime), $0$ (composite) \\
 $J_2(z)$ & XII & Base-10 composite output: $J_2(n) = n$ (composite), $0$ (prime) \\
-$L,M,N,O,P,Q_1$ & XIII & Alternating combinatorial series; sign patterns mirror $\eta(s)$ factors \\
-$R_1(z)$ & XIV & First divisor wave approximation to the Euler product of $\eta(s)$ \\
-$S_1(z)$ & XIV & Holomorphic divisor wave product; $S_1(s) = \eta(s)$ term-for-term \\
+$L,M,N,O,P,Q_1$ & XIII & Alternating combinatorial series; $Q_1(z) = (-1)^{\pi(z)}$ \\
+$S_1(s)$ & XIV & Divisor wave Euler product; $S_1(s) \to \eta(s)$ for $\operatorname{Re} s > 1$ \\
 \bottomrule
 \end{tabular}
 \caption{Principal symbols and functions. All factorial expressions $t\,!$ use $\Gamma(t+1)$ for non-integer $t$ (see Remark in Section~II).}
@@ -154,7 +153,7 @@ The limit definition of the summation integral uses the standard Riemann constru
 The product integral follows the same limit construction as the summation integral, but with an exponential infinitesimal rather than a coefficient infinitesimal; multiplication replaces addition at every level.
 
 \begin{align*}
-\ProdInt_{a}^{b} [f(x)]^{dx} = e^{\,\SumInt_{a}^{b} f(x)\,dx}
+\ProdInt_{a}^{b} [f(x)]^{dx} = e^{\,\SumInt_{a}^{b} \ln(f(x))\,dx}
 \end{align*}
 This is the key conversion identity: every summation integral has a multiplicative shadow, and every product integral has a logarithmic sum. The Weierstrass product theory, Viète's formula, and the Euler product for $\eta(s)$ are all instances of this identity.
 
@@ -178,9 +177,9 @@ The root of identity 4 is the fundamental logarithm product rule $\ln(a \cdot b)
 \sin(\pi z) = \pi z \prod_{n=1}^{\infty}\left(1 - \frac{z^2}{n^2}\right)
 \end{align*}
 
-\textit{Identity 3 (product integral):} The product integral of $\sin$ over $[0, \pi]$ is the exponential of its ordinary integral:
+\textit{Identity 3 (product integral):} The product integral of $\sin$ over $[0, \pi]$ is the exponential of the integral of its logarithm. Since $\int_0^\pi \ln(\sin x)\,dx = -\pi\ln 2$:
 \begin{align*}
-\ProdInt_{0}^{\pi} [\sin(x)]^{dx} = e^{\,\SumInt_{0}^{\pi} \sin(x)\,dx} = e^{2}
+\ProdInt_{0}^{\pi} [\sin(x)]^{dx} = e^{\,\SumInt_{0}^{\pi} \ln(\sin(x))\,dx} = e^{-\pi\ln 2} = 2^{-\pi}
 \end{align*}
 
 \textit{Identity 4 (ln of product = sum of ln):} Taking the logarithm of the Weierstrass product converts it into a summation:
@@ -385,11 +384,11 @@ The normalization works by forming the ratio
 The factorial $(\cdot)!$ applied to a non-integer or complex argument $t$ is interpreted throughout this paper via the Gamma function: $t\,! := \Gamma(t+1)$, where $\Gamma$ is the standard Euler Gamma function. This extension is analytic on $\mathbb{C}$ minus the non-positive integers, and agrees with the ordinary factorial on non-negative integers.
 \end{remark}
 
-The exponent $-m < 0$ converts large values of $a(z)$ into small ones; the factorial in the denominator then further suppresses the explosive growth. As $a(z) \to 0$ at an integer, $a(z)^{-m} \to +\infty$, and the ratio $x/(x!) \to 0$ for large $x$ (since $(x-1)! \to \infty$ faster than any power). So $A(z)$ inherits the zeros of $a(z)$ while compressing the peaks into a bounded range. This is the continuous analogue of the classical identity
+The exponent $-m < 0$ converts large values of $a(z)$ into small ones; the factorial in the denominator then further suppresses the explosive growth. As $a(z) \to 0$ at an integer, $a(z)^{-m} \to +\infty$, and the ratio $x/(x!) \to 0$ for large $x$ (since $(x-1)! \to \infty$ faster than any power). So $A(z)$ inherits the zeros of $a(z)$ while compressing the peaks into a bounded range. The same ratio appears in the classical series
 \begin{align*}
-\sum_{x=1}^\infty \frac{x}{x!} = e \quad \longrightarrow \quad \prod_{x=1}^\infty \frac{x}{x!} = e^x
+\sum_{x=1}^\infty \frac{x}{x!} = \sum_{x=1}^\infty \frac{1}{(x-1)!} = e
 \end{align*}
-applied here to the infinite product rather than a sum.
+whose product counterpart does not converge to a positive value: $\prod_{x=1}^{N} \frac{x}{x!} = \prod_{x=1}^{N} \frac{1}{(x-1)!} \to 0$, since by identity 4 its logarithm is $-\sum_{x=1}^{N} \ln((x-1)!) \to -\infty$.
 
 \textbf{Log-sum form of $a(z)$.} Applying identity 4 of Section~I converts the product defining $a(z)$ into a summation — its additive shadow:
 \begin{align*}
@@ -1148,7 +1147,7 @@ J_{2}(z) = z \cdot \mathcal{A}(z)^{\,\mathcal{B}(z)}
 \newpage
 \newpage
 \subsection{XIII. Multi-Variable Combinatoric Alternating Sequence L(z) for Prime Numbers}
-Laying a structural base to motivate the final section, we investigate alternating discrete series defined such that the rhythm of the alternation for $L(z)$, $M(z)$, $N(z)$, $O(z)$, $P(z)$, and $Q(z)$ resembles the leading sign terms of the Dirichlet eta function represented as an Euler product $\eta(s)$.
+Laying a structural base to motivate the final section, we investigate alternating discrete series defined such that the rhythm of the alternation for $L(z)$, $M(z)$, $N(z)$, $O(z)$, $P(z)$, and $Q(z)$ flips at prime numbers. (These sign patterns are not those of the Dirichlet eta function: the signs of $\eta(s) = \sum (-1)^{n-1} n^{-s}$ alternate over all integers, and $\eta$ has no Euler product with a sign that alternates prime by prime; see Section~XIV.)
 
 We start with the base unit, function L(z), this function is a prime example of the alternating variable-discrete series for a product of (-1),
 \begin{align*}
@@ -1248,7 +1247,7 @@ expanded as,
 \end{align*}
 
 \newpage
-The next step is articulating the powers of 2 such that the outcome enforces the rules $(2)^{0}=1$ and $(2)^{1}=2$, making it the alternator for the lower power series of $(-1)$. This also enforces $(-1)^{2}=1$ and $(-1)^{1}=-1$. Combining these two rules means that for $2^{a}$, when $a$ is prime, the alternator triggers the lower-level $(-1)$ from the upper product, causing the function to alternate at every other prime number.
+The next step is articulating the powers of 2 such that the outcome enforces the rules $(2)^{0}=1$ and $(2)^{1}=2$, making it the alternator for the lower power series of $(-1)$. This also enforces $(-1)^{2}=1$ and $(-1)^{1}=-1$. Combining these two rules means that for $2^{a}$, when $a$ is prime, the alternator triggers the lower-level $(-1)$ from the upper product, causing the function to flip sign at every prime number.
 
 \begin{align*}
 Q_1(z) = \left( \prod_{n=2}^x \left( (-1)^{\prod_{k=2}^x \left( (-2)^{H_1(z)} \right)} \right) \right)
@@ -1268,127 +1267,78 @@ where $H(z)$ is the Binary Output Indicator Function (BOPIF), leveraging its osc
 which reduces to
 
 \begin{align*}
-	Q_1(z) = (-1)(+1)(+1)(-1)(+1)(+1)(+1)(+1)(+1)(-1)(+1)(+1)
+	Q_1(z) = (-1)(-1)(+1)(-1)(+1)(-1)(+1)(+1)(+1)(-1)(+1)(-1)\cdots
 \end{align*}
 
-and alternates from $(-1)$ to $(+1)$ each prime number.
+one factor $-1$ for each prime, so the running product flips sign at each prime number.
 
-\begin{lemma}[$Q_1(z)$ matches the sign pattern of $\eta(s)$]
-For the $n$-th prime $p_n$, $Q_1(p_n) = (-1)^{n+1}$, which is precisely the sign of the $n$-th Euler factor $1/(1 + e^{i\pi s} p_n^{-s})$ in the Euler product of $\eta(s)$ over the primes.
+\begin{lemma}[$Q_1(z)$ is the parity of the prime count]
+Each factor $(-1)^{2^{H(n)}}$ of $Q_1$ is $-1$ at a prime and $+1$ at a composite, so for an integer $z \ge 2$ the product is $Q_1(z) = (-1)^{\pi(z)}$, where $\pi(z)$ is the number of primes up to $z$. In particular $Q_1(p_n) = (-1)^n$ at the $n$-th prime.
 \end{lemma}
 \begin{proof}
-By definition $Q_1(p_n) = (-1)^{2^{H(p_n)}}$. Since $p_n$ is prime, $H(p_n) = 0$, so $Q_1(p_n) = (-1)^{2^0} = (-1)^1 = -1$ at every prime. Composites contribute $H(n) = 1$, giving $(-1)^{2^1} = (-1)^2 = +1$, so composites are transparent. The alternation of the $\eta(s)$ Euler product between $-p^{-s}$ and $+p^{-s}$ at consecutive primes is governed by $(-1)^{n+1}$: the sign flips at each new prime. The BOPIF-driven $(-1)^{2^{H}}$ mechanism achieves exactly this: $H = 0$ at each prime, triggering the $(-1)^1 = -1$ alternator, while the cumulative product over all primes up to $p_n$ produces the sign $(-1)^{n+1}$ by induction on the prime index.
+By definition $Q_1(p_n) = (-1)^{2^{H(p_n)}}$. Since $p_n$ is prime, $H(p_n) = 0$, so $Q_1(p_n) = (-1)^{2^0} = (-1)^1 = -1$ at every prime. Composites contribute $H(n) = 1$, giving $(-1)^{2^1} = (-1)^2 = +1$, so composites are transparent. The product over $2 \le n \le z$ therefore has one factor $-1$ for each prime up to $z$, which gives $(-1)^{\pi(z)}$.
 \end{proof}
 
 \newpage
 \newpage
 \subsection{XIV. Divisor Wave Holomorphic Representation of the Euler Product for the Dirichlet $\eta(s)$}
-Continuing where we left off, the functions $J_1(z)$ and $M(z)$ will be combined to showcase an error approximation between $J_1(z)$ and the Dirichlet $\eta(s)$ function. In the following example, we utilize $Q_1(z)$ to construct a holomorphic representation of $\eta(s)$ called $S_1(z)$.
-
-\begin{align*}
-R_1(z) = \prod_{n=2}^x \left( \frac{1}{1 + M_1(z) \cdot J_1(z)} \right)
-\end{align*}
-
-\begin{align*}
-R_1(s) = (\tfrac{1}{1 - 2^{s}})(\tfrac{1}{1 + 3^{-s}})(\tfrac{1}{1 + 0^{-s}})(\tfrac{1}{1 - 5^{-s}})(\tfrac{1}{1 + 0^{-s}})(\tfrac{1}{1 + 7^{-s}})(\tfrac{1}{1 + 0^{-s}})(\tfrac{1}{1 + 0^{-s}})(\tfrac{1}{1 + 0^{-s}})(\tfrac{1}{1 + 11^{-s}})(\tfrac{1}{1 + 0^{-s}})(\tfrac{1}{1 - 13^{-s}}) \cdots
-\end{align*}
-
-\begin{lemma}[Composite terms are trivial in $R_1$ and $S_1$]
-For every composite integer $n$, the factor $1/(1 + M_1(n)\cdot J_1(n))$ in $R_1(z)$ and $1/(1 + Q_1(n)\cdot J_1(n))$ in $S_1(z)$ equals $1$.
-\end{lemma}
-\begin{proof}
-At a composite $n$, $J_1(n) = 0$ by construction (Section~XII). Therefore the denominator is $1 + M_1(n)\cdot 0 = 1$ (resp.\ $1 + Q_1(n)\cdot 0 = 1$), so each composite factor contributes $1/1 = 1$ to the product, leaving the product over primes unchanged.
-\end{proof}
-
-Each composite number reduces to $1/(1+0^{-s})$, and since $0^a = 0$ for any $a$, each composite term reduces to $1$. We can thus show the series expansion as:
-
-\begin{align*}
-R_1(s) = (\tfrac{1}{1 - 2^{s}})(\tfrac{1}{1 + 3^{-s}})(\tfrac{1}{1 - 5^{-s}})(\tfrac{1}{1 + 7^{-s}})(\tfrac{1}{1 + 11^{-s}})(\tfrac{1}{1 - 13^{-s}})(\tfrac{1}{1 - 17^{-s}})(\tfrac{1}{1 + 19^{-s}})(\tfrac{1}{1 + 23^{-s}}) \cdots
-\end{align*}
-
-Now, $R_1(s)$ will be subtracted from the Euler product representation of the Dirichlet eta function \cite{zvengrowski2003convergence}, where Zvengrowski defines the Euler product for $\eta(s)$ as:
-
-\begin{align*}
-\eta(s) = \prod_{\text{primes}} \left( \frac{1}{1+e^{i\pi s}p^{-s}} \right)
-\end{align*}
-
-\begin{align*}
-\eta(s) = (\tfrac{1}{1 - 2^{s}})(\tfrac{1}{1 + 3^{-s}})(\tfrac{1}{1 - 5^{-s}})(\tfrac{1}{1 + 7^{-s}})(\tfrac{1}{1 - 11^{-s}})(\tfrac{1}{1 + 13^{-s}})(\tfrac{1}{1 - 17^{-s}})(\tfrac{1}{1 + 19^{-s}})(\tfrac{1}{1 - 23^{-s}}) \cdots
-\end{align*}
-
-therefore,
-
-\begin{align*}
-\eta(s) - R_1(z) =((\frac{1}{1 + 11^{-s}})(\frac{1}{1 - 13^{-s}})(\frac{1}{1 - 23^{-s}}) \ldots)((\frac{1}{1 - 11^{-s}})(\frac{1}{1 + 13^{-s}})(\frac{1}{1 + 23^{-s}}) \ldots)
-\end{align*}
-
-Ultimately, this new formulation approximates the roots of $\zeta(s)$; however, the continuous regions between whole numbers created by the sine products can vary from function to function, meaning several forms can share the same poles while differing between them. We now formulate a closer representation of $\eta(s)$ by replacing the alternator in $R_1(z)$ with the more comprehensive alternator $Q_1(z)$, defining the function $S_1(z)$.
-
-\newpage
-The function $S_1(z)$ utilizes the alternator $Q_1(z)$ as well as $J(z)$, which constrain the linear relationship of the prime indicator function to the alternation rate of $\eta(s)$. $S_1(z)$ ultimately connects the zeros and non-zeros of the primes to the Dirichlet eta function.
+We now use the binary prime indicator $H(z)$ of Section~XI to build the product form of the Dirichlet eta function from divisor waves.
 
 \begin{remark}
-The function $J(z)$ is constructed so that its nonzero outputs satisfy the relationship $y = x$ in the input–output plane. Upon the substitution $z = \tfrac{1}{2} + iy$, this structure is consistent with the conjecture that all non-trivial zeros of $\zeta(s)$ lie on the critical line $\operatorname{Re}(s) = \tfrac{1}{2}$ — the Riemann Hypothesis \cite{riemann1990primzahlen, bombieri2000riemann}. We do not claim a proof here; rather, we observe that the divisor wave framework places the non-trivial zeros within its natural zero set, and we offer this as motivation for further rigorous study.
+Whether the divisor wave partial sums of $\eta(s)$ say anything about the zeros of $\eta$ in the critical strip $0 < \operatorname{Re} s < 1$ is open. The Euler products below converge only for $\operatorname{Re} s > 1$, so on their own they do not reach the critical line.
 \end{remark}
 
-From the expansion we can see that the alternation rate of $S_1(z)$ matches that of $\eta(s)$:
-
+The Dirichlet eta function has no Euler product of its own: its alternating signs run over the integers, $\eta(s) = \sum_{n\ge1} (-1)^{n-1} n^{-s}$, not over the primes. Its product form comes from $\zeta(s)$ through
 \begin{align*}
-S_1(z) = \prod_{n=2}^x \left( \frac{1}{1 + Q_1(z) \cdot J_1(z)} \right)
+\eta(s) = \bigl(1 - 2^{1-s}\bigr)\,\zeta(s) = \bigl(1 - 2^{1-s}\bigr)\prod_{p} \frac{1}{1 - p^{-s}} \qquad (\operatorname{Re} s > 1)
+\end{align*}
+The binary prime indicator $H(z)$ of Section~XI is exactly what turns a product over all integers into this product over primes. Since $1 - H(n) = 1$ at primes and $0$ at composites, define
+\begin{align*}
+Z_x(s) = \prod_{n=2}^{x} \frac{1}{1 - \bigl(1 - H(n)\bigr)\, n^{-s}},
+\qquad
+S_1(s) = \bigl(1 - 2^{1-s}\bigr)\, Z_x(s)
 \end{align*}
 
-expanding $S_1(z)$ like $R_1(z)$, we see a similar reduction however this time the alternator function $Q_1(z)$ follows the prime and composite numbers, as outlined by the expansion of $Q_1(z)$ in the previous section.
+\begin{lemma}[Composite factors are trivial]
+For every composite $n$ the factor of $Z_x(s)$ at $n$ equals $1$, and for every prime $p$ it equals $1/(1 - p^{-s})$.
+\end{lemma}
+\begin{proof}
+With the convention $0^0 = 1$ of Section~XI, $H$ takes exactly the values $0$ at primes and $1$ at composites. At a composite $n$, $H(n) = 1$, so the factor is $1/(1 - 0 \cdot n^{-s}) = 1$. At a prime $p$, $H(p) = 0$, so the factor is $1/(1 - p^{-s})$.
+\end{proof}
 
+Hence $Z_x(s) = \prod_{p \le x} (1 - p^{-s})^{-1}$, and for $\operatorname{Re} s > 1$
 \begin{align*}
-S_1(s) = (\tfrac{1}{1 - 2^{s}})(\tfrac{1}{1 + 3^{-s}})(\tfrac{1}{1 + 0^{-s}})(\tfrac{1}{1 - 5^{-s}})(\tfrac{1}{1 + 0^{-s}})(\tfrac{1}{1 + 7^{-s}})(\tfrac{1}{1 + 0^{-s}})(\tfrac{1}{1 + 0^{-s}})(\tfrac{1}{1 + 0^{-s}})(\tfrac{1}{1 - 11^{-s}})(\tfrac{1}{1 + 0^{-s}})(\tfrac{1}{1 + 13^{-s}}) \cdots
+\lim_{x\to\infty} Z_x(s) = \zeta(s), \qquad \lim_{x\to\infty} S_1(s) = \eta(s)
 \end{align*}
+both products converging absolutely there. At $s = 2$, for example, $S_1(2) \to \pi^2/12 = 0.8225\ldots$.
 
-Each composite number reduces to $1/(1+0^{-s})$, and since $0^a = 0$ for any $a$, each composite term reduces to $1$. We can thus show the series expansion as:
-
+Inside the critical strip the product does not converge, but the sum form does, and its alternation is itself a divisor wave: $(-1)^{n-1} = \cos(\pi(n-1))$, so
 \begin{align*}
-S_1(s) = (\tfrac{1}{1 - 2^{s}})(\tfrac{1}{1 + 3^{-s}})(\tfrac{1}{1 - 5^{-s}})(\tfrac{1}{1 + 7^{-s}})(\tfrac{1}{1 - 11^{-s}})(\tfrac{1}{1 + 13^{-s}})(\tfrac{1}{1 - 17^{-s}})(\tfrac{1}{1 + 19^{-s}})(\tfrac{1}{1 - 23^{-s}}) \cdots
+\eta(s) = \sum_{n=1}^{\infty} \cos\bigl(\pi(n-1)\bigr)\, n^{-s} \qquad (\operatorname{Re} s > 0)
 \end{align*}
+Since $1 - 2^{1-s}$ vanishes only at $s = 1 + 2\pi i k/\ln 2$, on the line $\operatorname{Re} s = 1$, the zeros of this series in $0 < \operatorname{Re} s < 1$ are exactly the nontrivial zeros of $\zeta(s)$.
 
-Now, $S_1(s)$ will be compared with the Euler product representation of the Dirichlet eta function \cite{zvengrowski2003convergence}, where Zvengrowski defines the Euler product for $\eta(s)$ as:
-
-\begin{align*}
-\eta(s) = \prod_{\text{primes}} \left( \frac{1}{1+e^{i\pi s}p^{-s}} \right)
-\end{align*}
-
-\begin{align*}
-\eta(s) = (\tfrac{1}{1 - 2^{s}})(\tfrac{1}{1 + 3^{-s}})(\tfrac{1}{1 - 5^{-s}})(\tfrac{1}{1 + 7^{-s}})(\tfrac{1}{1 - 11^{-s}})(\tfrac{1}{1 + 13^{-s}})(\tfrac{1}{1 - 17^{-s}})(\tfrac{1}{1 + 19^{-s}})(\tfrac{1}{1 - 23^{-s}}) \cdots
-\end{align*}
-
-therefore,
-
-\begin{align*}
-\eta(s) - S_1(s) = 0
-\end{align*}
-
-This equality holds term-for-term at the level of the Euler product factors over primes. The claim $\eta(s) = S_1(s)$ is structural: both sides produce identical factors at every prime, and composite inputs contribute factors of $1$ in $S_1(s)$. A rigorous proof that the two infinite products converge to the same holomorphic function throughout the critical strip remains an open problem and is a primary target of future work.
-
-\begin{remark}[The climax: $\eta(s) = S_1(s)$ is the sum-product duality applied to the primes]
+\begin{remark}[The climax: $\eta(s) = \lim_{x\to\infty} S_1(s)$ is the sum-product duality applied to the primes]
 The Dirichlet eta function has two representations. The sum form (Dirichlet series):
 \begin{align*}
 \eta(s) = \sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n^s} = 1 - \frac{1}{2^s} + \frac{1}{3^s} - \frac{1}{4^s} + \cdots
 \end{align*}
 and the product form (Euler product):
 \begin{align*}
-\eta(s) = \prod_{\text{primes}\, p} \frac{1}{1+(-1)^s p^{-s}}
+\eta(s) = \bigl(1 - 2^{1-s}\bigr)\prod_{\text{primes}\, p} \frac{1}{1-p^{-s}} \qquad (\operatorname{Re} s > 1)
 \end{align*}
 These two forms are connected by identity 4 of the First Fundamental Theorem of Analysis:
 \begin{align*}
-\ln(\eta(s)) = \ln\!\left(\prod_{p} \frac{1}{1+(-1)^s p^{-s}}\right) = \sum_{p} \ln\!\left(\frac{1}{1+(-1)^s p^{-s}}\right)
+\ln(\eta(s)) = \ln\bigl(1 - 2^{1-s}\bigr) + \sum_{p} \ln\!\left(\frac{1}{1-p^{-s}}\right)
 \end{align*}
-Applying identity 3 directly to the Euler product gives the product integral form:
+Reading identity 4 back through the exponential recovers the product:
 \begin{align*}
-\ProdInt_{\text{primes}} \left[\frac{1}{1+(-1)^s p^{-s}}\right]^{dp}
-= e^{\,\sum_p \ln\!\left(\frac{1}{1+(-1)^s p^{-s}}\right)}
+\bigl(1 - 2^{1-s}\bigr)\, e^{\,\sum_p \ln\!\left(\frac{1}{1-p^{-s}}\right)}
 = e^{\ln\eta(s)} = \eta(s)
 \end{align*}
-The product integral over the primes of the Euler factors equals $\eta(s)$ — identity 3 of Section~I applied to the prime distribution itself. This closes the paper: every identity from Section~I has now been instantiated at the level of the primes.
+The Euler factors over the primes, exponentiated from their log-sum, return $\eta(s)$: identity 4 of Section~I applied to the prime distribution itself, for $\operatorname{Re} s > 1$, where the product converges.
 
-The identity $\eta(s) = S_1(s)$ is therefore not merely a numerical coincidence — it is the statement that the sum-product duality, the same framework that connects $a(z)$ to Preemen's sum form, connects the Weierstrass product to the Taylor series of $\sin$, and connects $j(z)$ to $k(z)$, holds at the level of the prime distribution itself. The divisor wave construction is the mechanism by which the product form is built from elementary operations; the Dirichlet series is its sum shadow through identity 4.
+The identity $\eta(s) = \lim_{x\to\infty} S_1(s)$ for $\operatorname{Re} s > 1$ is therefore not merely a numerical coincidence — it is the statement that the sum-product duality, the same framework that connects $a(z)$ to Preemen's sum form, connects the Weierstrass product to the Taylor series of $\sin$, and connects $j(z)$ to $k(z)$, holds at the level of the prime distribution itself. The divisor wave construction is the mechanism by which the product form is built from elementary operations; the Dirichlet series is its sum shadow through identity 4.
 \end{remark}
 
 \begin{remark}[$\eta(s)$ as a Laplace-Stieltjes transform]
@@ -1411,7 +1361,7 @@ the multiplicative shadow of $\eta(s)$ as a Laplace transform is the exponential
 \subsection{Conclusion}
 We have constructed a family of functions — $a(z)$, $b(z)$, $A(z)$, $B(z)$, $C(z)$ through $E(z)$, $T(z)$, $H(z)$, $J(z)$, and $S_1(z)$ — that encode prime and composite structure through the vanishing and non-vanishing of infinite products of divisor waves. The two foundational functions $a(z)$ and $b(z)$ embody complementary perspectives: $a(z)$ encodes all integer multiples through the sine-wave sieve, while $b(z)$ pinpoints composites through their Weierstrass factorizations. Factorial normalization converts both into bounded binary indicators, and their combination via exponentiation yields the Binary Output Prime Indicator $H(z)$ and its base-10 variant $J(z)$.
 
-The most striking result is the identity $\eta(s) - S_1(s) = 0$: the divisor wave product $S_1(z)$, built entirely from elementary trigonometric, factorial, and alternating-sign operations on the prime indicator $J(z)$, reproduces the Euler product of the Dirichlet eta function $\eta(s)$ term-for-term over the primes. Since the non-trivial zeros of the Riemann zeta function $\zeta(s)$ coincide with those of $\eta(s)$, this holomorphic representation places the zeros of $\zeta(s)$ within the reach of divisor wave analysis. The zero structure of $J(z)$ on the critical line $\operatorname{Re}(z) = \tfrac{1}{2}$ is consistent with the Riemann Hypothesis, though a rigorous proof remains an open problem.
+The most striking result is that the binary prime indicator $H(z)$, built entirely from divisor waves and factorial normalization, sieves a product over all integers down to the Euler product of $\zeta(s)$: $S_1(s) = (1 - 2^{1-s})\prod_{n\le x}\bigl(1 - (1 - H(n))\,n^{-s}\bigr)^{-1}$ converges to $\eta(s)$ for $\operatorname{Re} s > 1$, and the alternation of $\eta$ in the critical strip is itself the divisor wave $\cos(\pi(n-1))$. Whether divisor wave analysis says anything about the zeros of $\eta(s)$, and so of $\zeta(s)$, in the critical strip remains open.
 
 Future work will focus on establishing rigorous convergence estimates for the infinite divisor wave products, strengthening the connection between the zero set of $S_1(z)$ and the critical strip, and developing efficient algorithms for evaluating the divisor wave functions over large input ranges.
 
