@@ -59,13 +59,13 @@
   \par\noindent\rule{\linewidth}{2pt}\par
   \centering
   \includegraphics[width=\linewidth, height=5.6cm, keepaspectratio]%
-    {C:/blueberry_math/divisor-wave/latex-divisor-wave-paper/plots_for_paper/FigureB_redone}
+    {../plots_for_paper/FigureB_redone}
   \vspace{3pt}\par\noindent\rule{\linewidth}{2pt}\par\noindent\rule{\linewidth}{2pt}\vspace{3pt}
   \includegraphics[width=\linewidth, height=5.6cm, keepaspectratio]%
-    {C:/blueberry_math/divisor-wave/latex-divisor-wave-paper/plots_for_paper/plot2d_fn2_20260528_041834}
+    {../plots_for_paper/plot2d_fn2_20260528_041834}
   \vspace{3pt}\par\noindent\rule{\linewidth}{2pt}\par\noindent\rule{\linewidth}{2pt}\vspace{3pt}
   \includegraphics[width=\linewidth, height=5.6cm, keepaspectratio]%
-    {C:/blueberry_math/divisor-wave/latex-divisor-wave-paper/plots_for_paper/plot2d_fn2_20260528_005651_3}
+    {../plots_for_paper/plot2d_fn2_20260528_005651_3}
   \vspace{3pt}\par\noindent\rule{\linewidth}{2pt}
 \endgroup
 \vspace{0.6em}
@@ -210,17 +210,21 @@ Every classical Laplace transform has a multiplicative dual obtained by replacin
 \oint_{\partial\Omega} \bigl(P\,dx + Q\,dy\bigr)
   = \iint_\Omega \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dA
 \end{align*}
-Both sides are sum integrals, so identity 3 gives a \emph{product Green's theorem}: exponentiating both sides of the classical identity yields
+Exponentiating both sides gives the product form directly: $e^{\oint_{\partial\Omega} (P\,dx + Q\,dy)} = e^{\iint_\Omega (Q_x - P_y)\,dA}$. Weighting by $\ln f$ for a smooth positive $f$ (the exponent a product integral of $f$ produces) is \emph{not} a free substitution. Applying Green's theorem to the field $(P\ln f,\; Q\ln f)$ gives
 \begin{align*}
 \ProdInt_{\partial\Omega} [f]^{P\,dx + Q\,dy}
-  = \ProdInt\!\!\ProdInt_\Omega [f]^{\!\left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dA}
-\end{align*}
-which is equivalently the statement that, for any smooth positive $f$,
-\begin{align*}
-e^{\,\oint_{\partial\Omega} \ln(f)\,(P\,dx + Q\,dy)}
+  = e^{\,\oint_{\partial\Omega} \ln(f)\,(P\,dx + Q\,dy)}
   = e^{\,\iint_\Omega \ln(f)\left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dA}
+    \cdot e^{\,\iint_\Omega \left(Q\,\partial_x \ln f - P\,\partial_y \ln f\right)dA}
 \end{align*}
-The product Green's theorem converts every curl-flux identity into a multiplicative identity: wherever Green's theorem constrains a sum integral around a contour, its product dual constrains the corresponding product integral. Applied to contours enclosing primes in the complex plane, this gives a new class of multiplicative contour identities for the divisor wave functions of Sections~III--V.
+The second factor is the cost of moving $\ln f$ through the curl. It equals $1$ only when $\nabla \ln f$ is parallel to $(P, Q)$, for example when $f$ is constant, so the curl-flux identity does not carry over to product integrals unchanged.
+
+The case that does carry over cleanly, and the one used in Section~V, is the flux form of Green's theorem with $\ln|f|$ itself as the potential. For $\Omega$ whose boundary avoids the zeros of $f$, with outward normal derivative $\partial_\mathbf{n}$:
+\begin{align*}
+e^{\,\oint_{\partial\Omega} \partial_\mathbf{n} \ln|f|\,ds}
+  = e^{\,\iint_\Omega \nabla^2 \ln|f|\,dA}
+\end{align*}
+When $f$ is analytic on a neighbourhood of $\overline{\Omega}$, $\nabla^2 \ln|f| = 2\pi \sum_j \delta_{z_j}$ over its zeros $z_j$ counted with multiplicity (Poincar\'{e}--Lelong), so the right side is $e^{2\pi Z_\Omega}$, with $Z_\Omega$ the number of zeros in $\Omega$. This is the argument principle written multiplicatively: the exponentiated flux of $\ln|f|$ out of a region is $e^{2\pi}$ raised to the number of zeros inside it.
 
 \newpage
 \newpage
@@ -628,26 +632,24 @@ The 2D complex plot of $B(z)$ provides a map of prime and composite numbers: pol
 \medskip
 \textbf{Product Green's Theorem Applied to $b(z)$.}\medskip
 
-The product Green's theorem of Section~I, applied to $b(z)$, yields a multiplicative primality criterion via contour integration. Let $\Omega_n$ denote a small disk of radius $\varepsilon$ centered at a positive integer $n \geq 2$, with boundary $\partial\Omega_n$. Define the normal derivative $\partial_\mathbf{n}\ln|b(z)|$ on $\partial\Omega_n$.
+Fix the truncation $N$ and write
+\begin{align*}
+b_N(z) = \prod_{k=2}^{N} \frac{\beta N}{k}\left(\pi z \prod_{n=2}^{N}\left(1 - \frac{z^2}{n^2k^2}\right)\right)
+\end{align*}
+so that $b(z) = |b_N(z)|$. The truncation has to be a fixed $N$ here rather than $x = \operatorname{Re} z$: with $x$ tied to $z$ the number of factors jumps at every integer, $\ln|b|$ is not harmonic across $\operatorname{Re} z = n$, and Green's theorem does not apply on a disk centred at $n$. With $N$ fixed, $b_N$ is a polynomial, its zeros are $z = 0$ and $z = \pm mk$ for $2 \le m, k \le N$, and the flux form of the product Green's theorem from Section~I applies.
 
-Since $\ln|b(z)|$ is harmonic away from the zeros of $b(z)$ (the composites), Green's second identity gives:
+Let $\Omega_n$ be the disk of radius $\varepsilon < 1$ centred at an integer $n \ge 2$, so that it contains no zero other than possibly $z = n$. Then
 \begin{align*}
-\oint_{\partial\Omega_n} \frac{\partial \ln|b(z)|}{\partial \mathbf{n}}\,ds = \iint_{\Omega_n} \nabla^2 \ln|b(z)|\,dA = 2\pi Z_n
+\frac{1}{2\pi}\oint_{\partial\Omega_n} \partial_\mathbf{n} \ln|b_N(z)|\,ds = Z_n,
+\qquad
+Z_n = \#\{(m,k) : 2 \le m, k \le N,\ mk = n\}
 \end{align*}
-where $Z_n$ counts the zeros of $b(z)$ inside $\Omega_n$ with multiplicity (by the Poincar\'{e}--Lelong formula for the subharmonic function $\ln|b|$). Both sides are sum integrals, so the product Green's theorem of Section~I converts this into the multiplicative identity:
+and for $N \ge n/2$ the zero multiplicity lemma (Section~IV) gives $Z_n = \tau(n) - 2$. Exponentiating,
 \begin{align*}
-\ProdInt_{\partial\Omega_n} [|b(z)|]^{\,\partial_\mathbf{n}\,ds} = e^{\,2\pi Z_n}
+e^{\,\oint_{\partial\Omega_p} \partial_\mathbf{n} \ln|b_N|\,ds} &= e^{0} = 1 \qquad (p \text{ prime}) \\[6pt]
+e^{\,\oint_{\partial\Omega_c} \partial_\mathbf{n} \ln|b_N|\,ds} &= e^{2\pi(\tau(c)-2)} \qquad (c \text{ composite})
 \end{align*}
-By the prime indicator property (Lemma~2) and the zero multiplicity lemma (Section~IV, Lemma~2):
-\begin{align*}
-\ProdInt_{\partial\Omega_p} [|b(z)|]^{\,\partial_\mathbf{n}\,ds} &= e^{2\pi \cdot 0} = 1 \qquad (p \text{ prime}) \\[6pt]
-\ProdInt_{\partial\Omega_c} [|b(z)|]^{\,\partial_\mathbf{n}\,ds} &= e^{2\pi(\tau(c)-2)} \qquad (c \text{ composite})
-\end{align*}
-since $Z_c = \tau(c) - 2$ by the zero multiplicity lemma. The product Green's theorem therefore gives a \textbf{multiplicative primality test}: $n$ is prime if and only if
-\begin{align*}
-\ProdInt_{\partial\Omega_n} [|b(z)|]^{\,\partial_\mathbf{n}\,ds} = 1
-\end{align*}
-and the value $e^{2\pi(\tau(n)-2)}$ at composites encodes their divisor count directly in the product integral.
+so $n$ is prime if and only if the exponentiated flux around $n$ equals $1$, and at a composite it reads off $\tau(c)$ directly. This is the argument principle applied to $b_N$ rather than a new identity, and it is only as strong as the construction of $b$ already is: the zeros of $b_N$ sit at the composites by design, and the contour integral counts them. Its use here is that it turns the prime indicator property into a quantity that can be computed numerically on a contour that never touches the singularities of $\ln|b|$, which the Green's theorem view in the Divisor Wave app plots for each $n$.
 
 \begin{remark}[Connection to the M\"{o}bius function]
 The zero set of $b(z)$ at the composites is related to the M\"{o}bius function $\mu(n)$. Recall $\mu(n) = 0$ whenever $n$ is divisible by a perfect square, i.e., whenever $n$ is not squarefree. All composites contribute $b(n) = 0$, which encompasses both the squarefree composites (where $\mu = \pm 1$) and the non-squarefree composites (where $\mu = 0$). The finer distinction between squarefree and non-squarefree composites is not captured by $b(z)$ alone — it would require a refinement of the inner product that distinguishes repeated prime factors, a direction for future work.
