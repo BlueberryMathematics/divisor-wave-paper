@@ -23,3 +23,7 @@ latexmk -pdf Divisor_Waves_and_their_Connection_to_the_Riemann_Hypothesis.tex
 ```
 
 History before this repo is in [divisor-wave](https://github.com/BlueberryMathematics/divisor-wave) under `latex-divisor-wave-paper/`.
+
+## License
+
+Apache 2.0, see [LICENSE](LICENSE).
