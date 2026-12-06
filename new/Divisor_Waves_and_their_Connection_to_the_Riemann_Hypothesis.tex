@@ -162,7 +162,11 @@ This is the key conversion identity: every summation integral has a multiplicati
 \end{align*}
 The discrete counterpart: an infinite product series and an infinite summation series are the same object viewed through $\ln$ and $\exp$. This identity, applied iteratively across divisor waves, nested radicals, and alternating prime series, drives every construction in this paper.
 
-The root of identity 4 is the fundamental logarithm product rule $\ln(a \cdot b) = \ln(a) + \ln(b)$, and its exponential mirror $e^{a+b} = e^a \cdot e^b$. These are inverses through $e^{\ln x} = x$ and $\ln(e^x) = x$. Together the four identities form a complete circle: each can be derived from any of the others using only this single underlying law. The sum-product duality is not an isolated trick; it is the common language in which the Weierstrass product for $\sin$, the Taylor series, Viète's nested radicals, and the Euler product for $\eta(s)$ are all written.
+The root of identity 4 is the fundamental logarithm product rule $\ln(a \cdot b) = \ln(a) + \ln(b)$, and its exponential mirror $e^{a+b} = e^a \cdot e^b$. These are inverses through $e^{\ln x} = x$ and $\ln(e^x) = x$. Applying the rule once per factor takes it from two factors to any number:
+\begin{align*}
+\ln(f_1 f_2 f_3 \cdots f_N) = \ln(f_1) + \ln(f_2 f_3 \cdots f_N) = \cdots = \ln(f_1) + \ln(f_2) + \cdots + \ln(f_N)
+\end{align*}
+so every factor of a product becomes one term of the sum, and letting $N \to \infty$ gives identity 4 for any product that converges to a nonzero limit. Two special cases recur below: a power is a repeated product, so $\ln(a^N) = N\ln(a)$, and an exponential factor comes straight out, $\ln(a\,e^{c}) = \ln(a) + c$. The rule holds exactly for positive reals, and for $\ln|\cdot|$ of any nonzero complex numbers since $|ab| = |a||b|$; for the complex logarithm itself it holds up to a multiple of $2\pi i$, which exponentiating removes. Together the four identities form a complete circle: each can be derived from any of the others using only this single underlying law. The sum-product duality is not an isolated trick; it is the common language in which the Weierstrass product for $\sin$, the Taylor series, Viète's nested radicals, and the Euler product for $\eta(s)$ are all written.
 
 \newpage
 \textbf{Canonical example: the sine function.} All four identities are instantiated simultaneously by $\sin$, making it the natural running example for the entire paper.
@@ -182,7 +186,7 @@ The root of identity 4 is the fundamental logarithm product rule $\ln(a \cdot b)
 \ProdInt_{0}^{\pi} [\sin(x)]^{dx} = e^{\,\SumInt_{0}^{\pi} \ln(\sin(x))\,dx} = e^{-\pi\ln 2} = 2^{-\pi}
 \end{align*}
 
-\textit{Identity 4 (ln of product = sum of ln):} Taking the logarithm of the Weierstrass product converts it into a summation:
+\textit{Identity 4 (ln of product = sum of ln):} Taking the logarithm of the Weierstrass product converts it into a summation, each factor $1 - z^2/n^2$ becoming one term by $\ln(ab) = \ln(a) + \ln(b)$:
 \begin{align*}
 \ln\!\left(\frac{\sin(\pi z)}{\pi z}\right) = \sum_{n=1}^{\infty} \ln\!\left(1 - \frac{z^2}{n^2}\right)
 \end{align*}
@@ -309,7 +313,7 @@ These two forms are connected by identity 4 of the First Fundamental Theorem of 
 \begin{align*}
 \ln\!\left(\prod_{k=2}^{x} \cos^N\!\left(\frac{\pi z}{k}\right)\right) = N\sum_{k=2}^{x} \ln\!\left(\cos\!\left(\frac{\pi z}{k}\right)\right)
 \end{align*}
-One author approached from the sum side; the other from the product side. The sum-product duality reveals they were studying the same object. The product form is what enables the Weierstrass substitution of Section~IV, the prime indicator of Section~V, and ultimately the connection to $\eta(s)$ in Section~XVII — directions Preemen noted were beyond the scope of his work.
+Each factor contributes one logarithm by $\ln(ab) = \ln(a) + \ln(b)$, and the exponent $N$ comes out in front because $\cos^N$ is $N$ copies of $\cos$ multiplied together, so $\ln(\cos^N) = N\ln(\cos)$. One author approached from the sum side; the other from the product side. The sum-product duality reveals they were studying the same object. The product form is what enables the Weierstrass substitution of Section~IV, the prime indicator of Section~V, and ultimately the connection to $\eta(s)$ in Section~XVII — directions Preemen noted were beyond the scope of his work.
 \end{remark}
 
 \begin{remark}[Free parameters]
@@ -390,7 +394,7 @@ The exponent $-m < 0$ converts large values of $a(z)$ into small ones; the facto
 \end{align*}
 whose product counterpart does not converge to a positive value: $\prod_{x=1}^{N} \frac{x}{x!} = \prod_{x=1}^{N} \frac{1}{(x-1)!} \to 0$, since by identity 4 its logarithm is $-\sum_{x=1}^{N} \ln((x-1)!) \to -\infty$.
 
-\textbf{Log-sum form of $a(z)$.} Applying identity 4 of Section~I converts the product defining $a(z)$ into a summation — its additive shadow:
+\textbf{Log-sum form of $a(z)$.} Applying identity 4 of Section~I converts the product defining $a(z)$ into a summation — its additive shadow. Since $\ln|uv| = \ln|u| + \ln|v|$, each divisor wave $a_k$ contributes its own term:
 \begin{align*}
 \ln(a(z)) = \sum_{k=2}^{x} \ln\!\left|\alpha\frac{x}{k}\sin\!\left(\frac{\pi z}{k}\right)\right|
 \end{align*}
@@ -481,7 +485,7 @@ Applying identity 4 of Section~I to $b(z)$ converts the double product into a do
 \begin{align*}
 \ln(b(z)) = \sum_{k=2}^{\sqrt{x}}\left[\ln(\pi z) + \sum_{n=2}^{x/2} \ln\!\left|1 - \frac{z^2}{n^2k^2}\right|\right]
 \end{align*}
-This sum diverges to $-\infty$ at every composite (where some term $\ln|1 - z^2/n^2k^2| \to -\infty$ as $z \to nk$) and remains finite at every prime (where no factor vanishes). The prime indicator property of $b(z)$ is therefore encoded equally in its product form through vanishing factors and in its additive shadow through divergent logarithmic terms.
+The rule $\ln(ab) = \ln(a) + \ln(b)$ is used twice here. The outer product over $k$ splits into a sum over $k$, and inside each bracket the factor $\pi z$ splits off from the inner product over $n$, which splits again into a sum over $n$; that is why $\ln(\pi z)$ appears once for every $k$. This sum diverges to $-\infty$ at every composite (where some term $\ln|1 - z^2/n^2k^2| \to -\infty$ as $z \to nk$) and remains finite at every prime (where no factor vanishes). The prime indicator property of $b(z)$ is therefore encoded equally in its product form through vanishing factors and in its additive shadow through divergent logarithmic terms.
 
 \newpage
 Evaluating at the prime $x = 3$ confirms that no factor vanishes — since $3$ has no factorization $nk$ with $n, k \geq 2$:
@@ -569,7 +573,7 @@ The 3D plot reveals the full complexity of the prime distribution, which is enco
 
 This fractal is the graph of $b(x+iy) \cdot iy$, which multiplies by the imaginary component and applies a logarithmic colorization that stretches values away from the real axis. Spikes correspond to locations with many factors; primes appear as smooth curves between the cusps, reflecting the absence of additional component waves reaching zero.
 
-Applying identity 4 of the First Fundamental Theorem of Analysis to $b(z)$ converts the double product into a double summation, giving the log-sum form of the prime indicator:
+Applying identity 4 of the First Fundamental Theorem of Analysis to $b(z)$ converts the double product into a double summation, giving the log-sum form of the prime indicator. As above, $\ln(ab) = \ln(a) + \ln(b)$ turns each factor $1 - z^2/n^2k^2$ into one term of the double sum and each $\pi z$ into one term of the single sum:
 \begin{align*}
 \ln(b(z)) = \sum_{k=2}^{\sqrt{x}}\sum_{n=2}^{x/2} \ln\left|1 - \frac{z^2}{n^2k^2}\right| + \sum_{k=2}^{\sqrt{x}}\ln(\pi z) + \text{scaling terms}
 \end{align*}
@@ -727,7 +731,7 @@ The region $7 < x < 12$ reveals tube-like structures erupting from the product, 
 The 2D view makes the increasing pole count clearly visible: the poles are discrete and confined between pairs of whole numbers, yet their number in each interval grows without bound as $x \to \infty$.
 
 \begin{remark}[Log-sum shadows of the Riesz products]
-Each Riesz product has a natural summation form via identity 4 of the First Fundamental Theorem of Analysis. Before normalization:
+Each Riesz product has a natural summation form via identity 4 of the First Fundamental Theorem of Analysis, each factor $1 + |\cdot|$ becoming one logarithm by $\ln(ab) = \ln(a) + \ln(b)$. Before normalization:
 \begin{align*}
 \ln(C(z)) &= \sum_{n=2}^{z} \ln\!\left(1 + \left|\sin(\pi z n)\right|\right) \\[6pt]
 \ln(D(z)) &= \sum_{n=2}^{z} \ln\!\left(1 + \left|\cos(\pi z n)\right|\right) \\[6pt]
@@ -967,7 +971,7 @@ So the infinite nested radical $\sqrt{2+\sqrt{2+\sqrt{2+\cdots}}}$ equals $j(2) 
 \begin{align*}
 \frac{2}{\pi} = \prod_{k=1}^{\infty} \frac{j^{(k)}(2)}{j(2)} = \prod_{k=1}^{\infty} \frac{j^{(k)}(2)}{2}
 \end{align*}
-Applying identity 4 of Section~I (the product-sum duality $\ln(\prod f) = \sum \ln f$) gives the summation form:
+Applying identity 4 of Section~I (the product-sum duality $\ln(\prod f) = \sum \ln f$, which is $\ln(ab) = \ln(a) + \ln(b)$ applied once per Viète factor) gives the summation form:
 \begin{align*}
 \ln\!\left(\frac{2}{\pi}\right) = \sum_{k=1}^{\infty} \ln\!\left(\frac{j^{(k)}(2)}{2}\right) = \sum_{k=1}^{\infty} \ln\!\left(\cos\frac{\pi}{2^{k+1}}\right)
 \end{align*}
@@ -1027,7 +1031,7 @@ where we also know the original identity for the infinite product representation
 \begin{align*}
 \frac{1}{\Gamma\left(z\right)} &= ze^{\gamma z} \prod_{n=2}^z\left[\left(1 + \frac{z}{n}\right)e^{-z/n}\right] \\
 \end{align*}
-Applying identity 4 of Section~I to this Weierstrass product converts it into a summation --- the additive shadow of $1/\Gamma(z)$:
+Applying identity 4 of Section~I to this Weierstrass product converts it into a summation --- the additive shadow of $1/\Gamma(z)$. By $\ln(ab) = \ln(a) + \ln(b)$ every factor separates, and since $\ln(e^c) = c$ the exponential factors $e^{\gamma z}$ and $e^{-z/n}$ come out as the plain terms $\gamma z$ and $-z/n$:
 \begin{align*}
 \ln\frac{1}{\Gamma(z)} = \ln(z) + \gamma z + \sum_{n=2}^{\infty}\left[\ln\!\left(1 + \frac{z}{n}\right) - \frac{z}{n}\right]
 \end{align*}
@@ -1164,7 +1168,7 @@ as $x \to \infty$, the series reduces to the simple pattern
 	L(z) = (+1)(-1)(-1)(+1)(+1)(-1)(-1)(+1)(+1)\ldots
 \end{align*}
 
-Applying identity 4 of Section~I converts this product into a sum. Since $\ln(-1) = i\pi$ and the product $L(z) = \prod_{n=2}^x (-1)^n$:
+Applying identity 4 of Section~I converts this product into a sum. Each factor $(-1)^n$ contributes $\ln((-1)^n) = n\ln(-1)$ by $\ln(ab) = \ln(a) + \ln(b)$ applied $n$ times, and $\ln(-1) = i\pi$. For complex logarithms this holds only up to a multiple of $2\pi i$, but the exponential below removes that ambiguity, so the closed form for $L(z)$ is exact. With $L(z) = \prod_{n=2}^x (-1)^n$:
 \begin{align*}
 \ln(L(z)) = \sum_{n=2}^{x} n\ln(-1) = i\pi \sum_{n=2}^{x} n = i\pi\!\left(\frac{x(x+1)}{2} - 1\right)
 \end{align*}
@@ -1327,7 +1331,7 @@ and the product form (Euler product):
 \begin{align*}
 \eta(s) = \bigl(1 - 2^{1-s}\bigr)\prod_{\text{primes}\, p} \frac{1}{1-p^{-s}} \qquad (\operatorname{Re} s > 1)
 \end{align*}
-These two forms are connected by identity 4 of the First Fundamental Theorem of Analysis:
+These two forms are connected by identity 4 of the First Fundamental Theorem of Analysis. By $\ln(ab) = \ln(a) + \ln(b)$ the factor $1 - 2^{1-s}$ splits off as its own term and each Euler factor becomes one term of the sum over primes (with principal logarithms, valid for $\operatorname{Re} s > 1$ where every factor is near $1$):
 \begin{align*}
 \ln(\eta(s)) = \ln\bigl(1 - 2^{1-s}\bigr) + \sum_{p} \ln\!\left(\frac{1}{1-p^{-s}}\right)
 \end{align*}
